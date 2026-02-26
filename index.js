@@ -214,6 +214,17 @@ function MochaJUnitReporter(runner, options) {
   this._testsuites = testsuites;
 
   function lastSuite() {
+    if (testsuites.length === 0) {
+      testsuites.push({
+        testsuite: [{
+          _attr: {
+            name: 'Uncaught',
+            timestamp: new Date().toISOString(),
+            tests: 0
+          }
+        }]
+      });
+    }
     return testsuites[testsuites.length - 1].testsuite;
   }
 
